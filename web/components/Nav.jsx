@@ -54,6 +54,7 @@ export default function Nav({ current }) {
         <Link href="/#how">How it works</Link>
         <Link href="/for-caterers" aria-current={here('caterers')}>For caterers</Link>
         <Link href="/about" aria-current={here('about')}>About</Link>
+        <Link className="btn btn-ghost btn-sm mono" href="/waitlist" aria-current={here('waitlist')}>Join waitlist</Link>
         <Link className="btn btn-primary btn-sm mono" href="/prototype">Book now <span aria-hidden="true">&rarr;</span></Link>
         <button className="menu-btn" type="button" aria-label="Menu" aria-expanded={menu} aria-controls="mnav" onClick={() => setMenu(!menu)}>
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
@@ -66,6 +67,7 @@ export default function Nav({ current }) {
         <Link href="/#how">How it works</Link>
         <Link href="/for-caterers" aria-current={here('caterers')}>For caterers</Link>
         <Link href="/about" aria-current={here('about')}>About</Link>
+        <Link href="/waitlist" aria-current={here('waitlist')}>Join the waitlist</Link>
         <Link href="/prototype">Try the app prototype</Link>
       </div>
     </nav>

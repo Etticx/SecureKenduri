@@ -16,6 +16,7 @@ export default function Page() {
           <p className="lede">Book verified caterers, agree everything in writing, and pay in stages. Your money is only released as each part of the job is done.</p>
           <div className="ctas">
             <a className="btn btn-primary mono" href="#">Find a caterer <span aria-hidden="true">&rarr;</span></a>
+            <a className="btn btn-ghost mono" href="/waitlist">Join the waitlist <span aria-hidden="true">&rarr;</span></a>
             <a className="btn btn-ghost mono" href="/for-caterers">List your business
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/></svg>
             </a>
