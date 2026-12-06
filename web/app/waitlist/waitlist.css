@@ -1,0 +1,24 @@
+/* waitlist page styles, scoped like the other pages */
+.p-waitlist {
+  .hero { position: relative; overflow: hidden; padding-bottom: 72px; }
+  .intro { max-width: 760px; margin-top: 72px; }
+  h1 { font-size: clamp(36px, 4.4vw, 68px); font-weight: 500; line-height: 1.02; letter-spacing: -.045em; }
+  h1 .b { color: var(--blue); }
+  h1 .s { color: var(--blue-soft); }
+  .lede { max-width: 540px; margin-top: 28px; font-size: 16px; line-height: 1.55; color: var(--ink-2); }
+  .perks { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; padding: 0; }
+  .perks li { padding: 16px 20px; border-left: 2px solid var(--blue); background: #fff; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+  .perks b { display: block; color: var(--coal); font-weight: 500; margin-bottom: 4px; }
+
+  .block { padding: 72px 0 120px; border-top: 1px solid var(--line); }
+  .form { display: block; width: 100%; max-width: 760px; height: 1100px; border: 1px solid var(--line); background: #fff; }
+  .alt { margin-top: 20px; }
+  .soon { max-width: 760px; padding: 48px 32px; border: 1px dashed var(--blue-soft); background: #fff; text-align: center; color: var(--ink-2); }
+  .soon .mono { color: var(--blue); margin-bottom: 8px; }
+  .note { max-width: 760px; margin-top: 32px; font-size: 13px; line-height: 1.55; color: var(--ink-2); }
+
+  @media (max-width: 760px) {
+    .perks { grid-template-columns: 1fr; }
+    .form { height: 1300px; }
+  }
+}
