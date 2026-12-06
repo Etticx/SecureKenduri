@@ -5,7 +5,7 @@ import './waitlist.css';
 // Paste the Google Form's full link here: Send → link icon, untick "Shorten URL", so it looks like
 // https://docs.google.com/forms/d/e/.../viewform (a forms.gle short link may not embed). Leave empty until ready.
 // The page shows the form embedded below, plus a button to open it in Google Forms.
-const FORM_URL = '';
+const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfE_Ses3Hfq9o3ZEJWnb2Y3tOdx05mVd0kLVTcKRvb0LPE1Ww/viewform';
 
 // Google Forms embeds need ?embedded=true on the viewform link
 const embedUrl = url => (url.includes('embedded=true') ? url : url + (url.includes('?') ? '&' : '?') + 'embedded=true');
