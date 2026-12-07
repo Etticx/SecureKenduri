@@ -357,6 +357,25 @@
     .foot { flex-direction: row; justify-content: flex-end; align-items: center; gap: 16px; padding: 16px max(32px, calc((100% - 720px) / 2)); }
     .foot .btn-block { width: auto; min-width: 260px; padding: 0 28px; }
     .foot-sum { margin-right: auto; gap: 16px; }
+
+    /* welcome: shield and headline on the left, the two ways in on the right */
+    .body.welcome { display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "art q" "title choices"; column-gap: 56px; align-content: center; padding-inline: max(32px, calc((100% - 1040px) / 2)); }
+    .welcome-top { grid-area: art; }
+    .welcome-top .lang { position: absolute; top: 20px; right: 24px; } /* language switch in the page corner, like a website */
+    .welcome-title { grid-area: title; font-size: 44px; }
+    .welcome-q { grid-area: q; align-self: end; }
+    .body.welcome > .stack { grid-area: choices; }
+
+    /* browsing: caterers as a card grid, a wider page for it */
+    .body:has(.cat) { padding-inline: max(32px, calc((100% - 1040px) / 2)); }
+    .stack:has(> .cat) { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+    .stack:has(> .cat) > * + * { margin-top: 0; }
+
+    /* caterer profile: a letterbox photo, packages side by side, reviews in a row of three */
+    .prof-photo { aspect-ratio: 21 / 7; }
+    .pad { padding: 32px max(32px, calc((100% - 720px) / 2)) 48px; }
+    .stack[role="radiogroup"], .stack:has(> .review) { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .stack[role="radiogroup"] > * + *, .stack:has(> .review) > * + * { margin-top: 0; }
   }
 
   .ptop { display: none; }
