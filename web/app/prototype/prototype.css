@@ -376,6 +376,17 @@
     .pad { padding: 32px max(32px, calc((100% - 720px) / 2)) 48px; }
     .stack[role="radiogroup"], .stack:has(> .review) { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
     .stack[role="radiogroup"] > * + *, .stack:has(> .review) > * + * { margin-top: 0; }
+
+    /* booking tracker: money and guests on the left, the milestone timeline beside them */
+    .body:has(> .tl) { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); column-gap: 48px; align-content: start; align-items: start;
+      padding-inline: max(32px, calc((100% - 1040px) / 2)); }
+    .body:has(> .tl) > * { grid-column: 1; }
+    .body:has(> .tl) > .tl { grid-column: 2; grid-row: 1 / span 20; margin-top: 0; }
+
+    /* forms that read badly when stretched: the code boxes and the camera */
+    .otp { max-width: 420px; }
+    .facecam { max-width: 440px; }
+    .ic-row { max-width: 440px; }
   }
 
   .ptop { display: none; }
