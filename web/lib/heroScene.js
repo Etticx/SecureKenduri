@@ -232,6 +232,10 @@ export function startHeroScene(box) {
 
   let t; const onResize = () => { clearTimeout(t); t = setTimeout(draw, 120); };
   addEventListener('resize', onResize);
+  // the box can also change size without the window resizing (a stylesheet arriving after a client-side page change,
+  // a scrollbar appearing, zoom). Redraw then too, or the old drawing is stretched to fit the new box.
+  const ro = new ResizeObserver(() => { if (G && (box.clientWidth !== G.W || box.clientHeight !== G.H)) onResize(); });
+  ro.observe(box);
   draw();
   tickId = requestAnimationFrame(tick);
 
@@ -239,7 +243,7 @@ export function startHeroScene(box) {
   return () => {
     alive = false;
     cancelAnimationFrame(tickId); cancelAnimationFrame(raf); clearTimeout(t);
-    removeEventListener('scroll', onScroll); removeEventListener('resize', onResize);
+    removeEventListener('scroll', onScroll); removeEventListener('resize', onResize); ro.disconnect();
     cvs.forEach(cv => cv.remove()); ket.remove();
   };
 }
