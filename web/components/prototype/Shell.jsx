@@ -48,6 +48,9 @@ export default function Shell() {
   // Saving waits for `ready`, so the empty first render never overwrites the saved demo.
   useEffect(() => {
     try { const saved = JSON.parse(localStorage.getItem(KEY)); if (saved) d({ type: 'load', state: saved }); } catch {}
+    // shareable links: /prototype?view=web or ?view=phone opens in that view
+    const view = new URLSearchParams(location.search).get('view');
+    if (view === 'web' || view === 'phone') d({ type: 'view', view });
     setReady(true);
   }, []);
   useEffect(() => { if (ready) try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {} }, [s, ready]);
