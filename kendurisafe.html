@@ -593,6 +593,8 @@
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; parallax(); }); }, { passive: true });
 
   let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(draw, 120); });
+  // the box can change size without the window resizing (scrollbar, zoom): redraw then too, or the art stretches
+  new ResizeObserver(() => { if (G && (box.clientWidth !== G.W || box.clientHeight !== G.H)) { clearTimeout(t); t = setTimeout(draw, 120); } }).observe(box);
   draw();
   requestAnimationFrame(tick);
 })();
