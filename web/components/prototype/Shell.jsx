@@ -15,6 +15,14 @@ const PERSONAS = {
   admin: { user: { role: 'admin', name: 'Admin' }, screen: () => 'admin' },
 };
 
+// web view: the address-bar path each screen would live at
+const PATHS = {
+  welcome: '', login: 'login', otp: 'verify-phone', 'signup-host': 'signup/host', 'signup-caterer': 'signup/caterer',
+  search: 'caterers', list: 'caterers/results', profile: 'caterers/dapur-mak-long', agreement: 'book/agreement', checkout: 'book/payment',
+  tracker: 'bookings/current', dispute: 'bookings/current/dispute', verify: 'caterer/verify', applied: 'caterer/verify/status',
+  cdash: 'caterer', invoice: 'caterer/receipts/new', delivery: 'caterer/delivery', cplanner: 'caterer/planner', admin: 'admin/verification',
+};
+
 // phone status-bar clock in Malaysia time; set after mount so the server render never disagrees with the browser
 // 12-hour like a phone status bar ("5:54", no AM/PM)
 const myt = () => new Intl.DateTimeFormat('en-MY', { timeZone: 'Asia/Kuala_Lumpur', hour: 'numeric', minute: '2-digit', hour12: true })
@@ -83,8 +91,10 @@ export default function Shell() {
           <span className="mono">Prototype</span>
           <a className="mono" href="#demo">Demo controls <Icon name="next" size={14} /></a>
         </div>
-        <div className="phone" ref={scroller} lang={s.lang === 'ms' ? 'ms' : 'en'}>
-          <div className="status" aria-hidden="true"><MytClock /><span className="mono">SecureKenduri</span><span className="batt" /></div>
+        <div className={s.view === 'web' ? 'phone is-web' : 'phone'} ref={scroller} lang={s.lang === 'ms' ? 'ms' : 'en'}>
+          {s.view === 'web'
+            ? <div className="chrome" aria-hidden="true"><i /><i /><i /><span className="url"><Icon name="lock" size={12} /> app.securekenduri.my/{PATHS[s.screen] ?? s.screen}</span></div>
+            : <div className="status" aria-hidden="true"><MytClock /><span className="mono">SecureKenduri</span><span className="batt" /></div>}
           <div className="scr" key={s.screen + JSON.stringify(s.params)}><Screen /></div>
         </div>
 
@@ -92,6 +102,15 @@ export default function Shell() {
           <Link className="demo-home mono" href="/"><Icon name="back" size={16} /> Back to site</Link>
           <p className="eyebrow mono">Prototype controls</p>
           <p className="demo-note">Clickable prototype. No real accounts, codes or payments: any phone number and any 6-digit code work.</p>
+
+          <section>
+            <p className="mono demo-h">Device</p>
+            <div className="seg seg-2">
+              {[['phone', 'Phone app'], ['web', 'Web app']].map(([v, label]) => (
+                <button key={v} className={s.view === v ? 'on' : ''} aria-pressed={s.view === v} onClick={() => d({ type: 'view', view: v })}>{label}</button>
+              ))}
+            </div>
+          </section>
 
           <section>
             <p className="mono demo-h">App language</p>

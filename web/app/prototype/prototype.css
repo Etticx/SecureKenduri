@@ -28,6 +28,14 @@
   .batt { width: 24px; height: 11px; border: 1.5px solid var(--coal); border-radius: 3px; background: linear-gradient(90deg, var(--coal) 70%, transparent 0) 1px 1px / calc(100% - 2px) calc(100% - 2px) no-repeat; }
   .scr { position: relative; flex: 1; display: flex; flex-direction: column; min-height: 0; animation: scr-in var(--t-mid) var(--ease); }
 
+  /* web view: the same app in a desktop browser window. container-type lets the screens below lay out by the
+     window's width (@container), not the viewport's */
+  .phone.is-web { flex: 1 1 auto; width: auto; max-width: 1180px; height: min(800px, calc(100vh - 64px)); min-height: 600px;
+    border: 1px solid #cfd3da; border-radius: 10px; box-shadow: 0 30px 80px rgba(8, 8, 8, .14); container-type: inline-size; }
+  .chrome { display: flex; align-items: center; gap: 7px; height: 40px; padding: 0 14px; flex: none; background: #f1f2f4; border-bottom: 1px solid #dcdfe4; }
+  .chrome i { width: 11px; height: 11px; border-radius: 50%; background: #d4d7dd; }
+  .chrome .url { display: inline-flex; align-items: center; gap: 6px; margin: 0 auto; padding: 5px 14px; min-width: min(440px, 60%); font-size: 12px; color: var(--ink-2); background: #fff; border-radius: 6px; }
+
   .bar { display: flex; align-items: center; gap: 8px; height: 52px; padding: 0 8px; border-bottom: 1px solid var(--line); flex: none; }
   .bar-title { flex: 1; text-align: center; font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
   .icon-btn, .icon-gap { display: grid; place-items: center; width: 44px; height: 44px; flex: none; background: none; border: 0; color: var(--coal); cursor: pointer; }
@@ -332,6 +340,7 @@
   .seg button { min-height: 44px; font: inherit; font-size: 13px; background: #fff; border: 0; cursor: pointer; }
   .seg button + button { border-left: 1px solid var(--line); }
   .seg button.on { background: var(--blue); color: #fff; }
+  .seg.seg-2 { grid-template-columns: 1fr 1fr; }
   .clock { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; }
   .demo-btn { width: 100%; margin-top: 12px; }
   .demo select { width: 100%; min-height: 44px; padding: 0 10px; font: inherit; font-size: 14px; border: 1px solid var(--line); background: #fff; }
@@ -344,8 +353,8 @@
     .ptop { display: flex; justify-content: space-between; align-items: center; height: 48px; padding: 0 8px; background: var(--coal); color: var(--ivory); }
     .ptop a { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 8px; font-size: 11px; }
     .ptop > span { font-size: 10px; color: rgba(254, 254, 253, .55); }
-    .phone { width: 100%; height: calc(100dvh - 48px); min-height: 0; border: 0; border-radius: 0; box-shadow: none; }
-    .status { display: none; } /* a real phone already shows its own */
+    .phone, .phone.is-web { width: 100%; max-width: none; height: calc(100dvh - 48px); min-height: 0; border: 0; border-radius: 0; box-shadow: none; }
+    .status, .chrome { display: none; } /* a real phone already shows its own status bar and browser bar */
     .demo { position: static; width: auto; border-width: 1px 0 0; }
   }
   @media (prefers-reduced-motion: reduce) {
