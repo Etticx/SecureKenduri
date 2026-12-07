@@ -24,8 +24,12 @@ so they never clash when you move between pages.
 
 ## App prototype (`/prototype`)
 
-A clickable phone app for the report's 2.4.4 prototype, Round 2 concept test and test-marketing pilot.
-On a computer it shows a 390x844 phone with demo controls beside it; on a phone it fills the screen.
+A clickable app for the report's 2.4.4 prototype, Round 2 concept test and test-marketing pilot, in two views:
+
+- **Phone app:** a 390x844 phone on a computer; on a real phone it fills the screen.
+- **Web app** (`/prototype?view=web`): the same screens and state in a desktop browser window, laid out wide
+  (card grid, two-column tracker, desktop action bar). The wide layout uses CSS container queries on the window
+  (`.phone.is-web` in `app/prototype/prototype.css`), so the phone view is untouched.
 
 - **Host:** browse without an account, sign up (phone + one-time code) when booking, agree to the
   digital booking agreement, pay the 50% deposit (held by Curlec), track receipts, pay the balance,
