@@ -346,6 +346,19 @@
   .demo select { width: 100%; min-height: 44px; padding: 0 10px; font: inherit; font-size: 14px; border: 1px solid var(--line); background: #fff; }
   .demo-reset { margin-top: 22px; min-height: 44px; padding: 0; background: none; border: 0; color: #b3261e; font-size: 11px; cursor: pointer; }
 
+  /* web app layout: same screens, laid out for a wide window (only inside the web frame, by its width) */
+  @container (min-width: 760px) {
+    .bar { height: 60px; padding: 0 24px; }
+    .bar-title { text-align: left; font-size: 16px; }
+    /* a centred reading column; the scrollbar stays at the window edge */
+    .body { padding: 40px max(32px, calc((100% - 720px) / 2)); }
+    .t-title { font-size: 36px; }
+    /* desktop action bar: main button on the right, totals pushed left */
+    .foot { flex-direction: row; justify-content: flex-end; align-items: center; gap: 16px; padding: 16px max(32px, calc((100% - 720px) / 2)); }
+    .foot .btn-block { width: auto; min-width: 260px; padding: 0 28px; }
+    .foot-sum { margin-right: auto; gap: 16px; }
+  }
+
   .ptop { display: none; }
   @media (max-width: 760px) {
     .stage { flex-direction: column; align-items: stretch; gap: 0; padding: 0; }
