@@ -3,6 +3,7 @@
 
 export const START = {
   lang: 'en',        // 'en' or 'ms' (Bahasa Melayu)
+  view: 'phone',     // 'phone' (mobile app) or 'web' (the same app in a desktop browser window)
   screen: 'welcome', params: {}, history: [],
   user: null,        // { role: 'host' | 'caterer' | 'admin', name, phone, catererId? }
   after: null,       // where to go once sign-up finishes (e.g. back to the booking the guest started)
@@ -24,8 +25,9 @@ function onBooking(s, f) { return s.booking ? { ...s, booking: f(s.booking) } : 
 export function reducer(s, a) {
   switch (a.type) {
     case 'load': return { ...START, ...a.state };
-    case 'reset': return { ...START, lang: s.lang }; // a fresh demo keeps the chosen language
+    case 'reset': return { ...START, lang: s.lang, view: s.view }; // a fresh demo keeps the chosen language and view
     case 'lang': return { ...s, lang: a.lang };
+    case 'view': return { ...s, view: a.view };
     case 'go': return { ...s, screen: a.screen, params: a.params || {}, history: [...s.history, { screen: s.screen, params: s.params }].slice(-30) };
     case 'back': {
       const h = s.history.at(-1);

@@ -40,6 +40,10 @@ assert.equal(ns.booking.status, 'dispute');
 let lp = run(...base, { type: 'pay', amount: 5000 }, { type: 'pax', pax: 200 });
 assert.deepEqual([lp.booking.pax, total(lp.booking) - lp.booking.paid], [250, 0]);
 
+// Reset demo starts a fresh booking but keeps the chosen language and phone/web view
+const kept = run({ type: 'lang', lang: 'ms' }, { type: 'view', view: 'web' }, ...base, { type: 'reset' });
+assert.deepEqual([kept.lang, kept.view, kept.booking], ['ms', 'web', null]);
+
 // headcount locks once the clock reaches 14 days before
 let p = run(...base, { type: 'skip' }, { type: 'pax', pax: 600 });
 assert.equal(p.booking.pax, 500);
