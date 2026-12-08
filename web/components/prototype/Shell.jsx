@@ -5,6 +5,7 @@ import { reducer, START, total } from './reducer';
 import { Store, Icon, LangToggle } from './ui';
 import { PHASES } from './data';
 import { SCREENS } from './screens';
+import Boot from './Boot';
 
 const KEY = 'securekenduri-prototype';
 
@@ -99,6 +100,7 @@ export default function Shell() {
             ? <div className="chrome" aria-hidden="true"><i /><i /><i /><span className="url"><Icon name="lock" size={12} /> app.securekenduri.my/{PATHS[s.screen] ?? s.screen}</span></div>
             : <div className="status" aria-hidden="true"><MytClock /><span className="mono">SecureKenduri</span><span className="batt" /></div>}
           <div className="scr" key={s.screen + JSON.stringify(s.params)}><Screen /></div>
+          <Boot ready={ready} />
         </div>
 
         <aside className="demo" id="demo" aria-label="Demo controls">
