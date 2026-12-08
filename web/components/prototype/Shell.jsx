@@ -100,7 +100,7 @@ export default function Shell() {
             ? <div className="chrome" aria-hidden="true"><i /><i /><i /><span className="url"><Icon name="lock" size={12} /> app.securekenduri.my/{PATHS[s.screen] ?? s.screen}</span></div>
             : <div className="status" aria-hidden="true"><MytClock /><span className="mono">SecureKenduri</span><span className="batt" /></div>}
           <div className="scr" key={s.screen + JSON.stringify(s.params)}><Screen /></div>
-          <Boot ready={ready} />
+          <Boot key={s.view} ready={ready} />{/* key: switching phone/web replays it */}
         </div>
 
         <aside className="demo" id="demo" aria-label="Demo controls">
