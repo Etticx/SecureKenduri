@@ -435,7 +435,8 @@
     .demo { position: static; width: auto; border-width: 1px 0 0; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .scr, .rv, .mbar-track span { animation: none; transition: none; }
+    .scr, .rv, .mbar-track span, .boot *, .boot-dots i { animation: none; transition: none; }
+    .boot-dots i { background: var(--blue); }
     .rv { opacity: 1; transform: none; }
   }
 }
