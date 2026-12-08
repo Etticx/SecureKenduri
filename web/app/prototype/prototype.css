@@ -431,6 +431,7 @@
     .ptop > span { font-size: 10px; color: rgba(254, 254, 253, .55); }
     .phone, .phone.is-web { width: 100%; max-width: none; height: calc(100dvh - 48px); min-height: 0; border: 0; border-radius: 0; box-shadow: none; }
     .status, .chrome { display: none; } /* a real phone already shows its own status bar and browser bar */
+    .boot { inset: 0; }
     .demo { position: static; width: auto; border-width: 1px 0 0; }
   }
   @media (prefers-reduced-motion: reduce) {
