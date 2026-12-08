@@ -384,4 +384,11 @@ export const MS = {
   'Food arrived 40 minutes early and the ayam masak merah ran out last, not first.': 'Makanan sampai 40 minit awal dan ayam masak merah habis paling akhir, bukan paling awal.',
   'Liked seeing the ingredient receipts. Felt like we knew where the deposit went.': 'Suka dapat tengok resit bahan. Rasa macam kami tahu ke mana deposit pergi.',
   'Office open house. Easy to change the headcount two weeks before.': 'Rumah terbuka pejabat. Senang tukar bilangan tetamu dua minggu sebelum.',
+  // launch screen (Boot.jsx)
+  'Verified caterers. Protected payments.': 'Katerer disahkan. Bayaran dilindungi.',
+  'Verified caterers': 'Katerer disahkan',
+  'Curlec payment hold': 'Bayaran ditahan Curlec',
+  'Booking agreement': 'Perjanjian tempahan',
+  'Opening the app': 'Membuka aplikasi',
+  'by Amanah Kenduri': 'oleh Amanah Kenduri',
 };
