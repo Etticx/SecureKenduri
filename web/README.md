@@ -40,6 +40,9 @@ A clickable app for the report's 2.4.4 prototype, Round 2 concept test and test-
 - **Demo controls:** view as Host / Caterer / Admin, move the clock (14 days before, event day, 48 hours after),
   jump to any screen for screenshots, reset.
 
+- **Launch screen** (`components/prototype/Boot.jsx`): about 1.3 s each time the demo opens or switches view. Phone: an app
+  splash with a dot progress row. Web: a load bar and a short check list. Click or any key skips it.
+
 - **Language:** EN / BM switch on the welcome screen and in the demo controls. All app text goes through
   `t()` in `components/prototype/ui.jsx`; the Bahasa Melayu lives in `components/prototype/ms.js`, keyed by the English.
 
