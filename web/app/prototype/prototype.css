@@ -3,6 +3,10 @@
 @keyframes scr-in { from { opacity: 0; transform: translateX(18px); } }
 @keyframes pop { 0% { transform: scale(.6); opacity: 0; } 60% { transform: scale(1.08); opacity: 1; } 100% { transform: none; } }
 @keyframes blink-caret { 50% { opacity: 0; } }
+@keyframes boot-build { from { clip-path: inset(100% 0 0 0); } }
+@keyframes boot-up { from { opacity: 0; transform: translateY(8px); } }
+@keyframes boot-fill { from { transform: scaleX(0); } }
+@keyframes boot-dot { to { background: var(--blue); } }
 @keyframes scan { from { transform: translateY(-100%); } to { transform: translateY(100%); } }
 
 .p-proto {
@@ -388,6 +392,21 @@
     .facecam { max-width: 440px; }
     .ic-row { max-width: 440px; }
   }
+
+  /* launch screen (Boot.jsx): covers the app below the status bar or browser bar, then fades out */
+  .boot { position: absolute; inset: 40px 0 0; z-index: 20; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: var(--ivory); cursor: pointer; transition: opacity .45s var(--ease); }
+  .boot.out { opacity: 0; }
+  .boot-mid { display: flex; flex-direction: column; align-items: center; text-align: center; transition: transform .45s var(--ease); }
+  .boot.out .boot-mid { transform: scale(1.04); }
+  .boot-art { width: 132px; aspect-ratio: 1; animation: boot-build .7s steps(14) both; } /* builds up row by row, like the dots */
+  .boot-name { margin: 8px 0 0; font-size: 28px; font-weight: 700; letter-spacing: -.03em; animation: boot-up .4s .45s var(--ease) both; }
+  .boot-tag { margin: 6px 0 0; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); animation: boot-up .4s .6s var(--ease) both; }
+  /* phone: an app splash, with a dot progress row and the company line at the bottom */
+  .boot-foot { position: absolute; bottom: 36px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .boot-foot p { margin: 0; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+  .boot-dots { display: flex; gap: 4px; }
+  .boot-dots i { width: 6px; height: 6px; background: var(--line); animation: boot-dot .01s calc(.25s + var(--i) * 75ms) forwards; }
 
   .ptop { display: none; }
   @media (max-width: 760px) {
