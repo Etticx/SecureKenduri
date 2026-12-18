@@ -25,6 +25,8 @@ Website and clickable app prototype for our ENT600 project: book verified kendur
 
 To get the latest changes later: `git pull`, then `npm install` again.
 
+To try the production build instead: `npm run build`, then `npm start`, and open http://localhost:3000.
+
 ## Using the prototype
 
 It's a demo: any phone number and any 6-digit code work, and no real payment is made. Use the panel beside the app to switch between the **Phone app** and **Web app** views, view as **Host**, **Caterer** or **Admin**, move the clock (14 days before → event day → 48 hours after), switch **EN / BM**, or **Reset demo**. Your progress is saved in your own browser only.
